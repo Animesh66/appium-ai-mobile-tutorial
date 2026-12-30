@@ -2,7 +2,7 @@
 
 Code for the YouTube series **Mobile Automation with Appium and AI** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from the setup of your computer to one test project for Android and iOS, and an AI agent that helps you to write and repair tests.
 
-This is the branch of **lecture 19: Repair a broken Appium test with AI: app bug or old test**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+The `main` branch has the finished project from the last lecture. Every lecture also has its own branch, with the project exactly as it is at the end of that lecture.
 
 We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native-demo-app).
 
@@ -18,7 +18,7 @@ We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native
 ```bash
 git clone https://github.com/Animesh66/appium-ai-mobile-tutorial.git
 cd appium-ai-mobile-tutorial
-git switch lecture-19-ai-repair-test
+git switch lecture-09-gestures
 npm install
 npm run app
 npm run check:setup
