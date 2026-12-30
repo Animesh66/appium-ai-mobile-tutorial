@@ -1,57 +1,42 @@
-import { $, driver, expect } from '@wdio/globals';
-
-const APP = 'com.wdiodemoapp';
-const PERMISSION = 'com.android.permissioncontroller:id/';
-const text = (value: string) => $(`android=new UiSelector().text("${value}")`);
-
-async function openPermissions() {
-  await $('~Menu').click();
-  await $('~side-menu-item-permissions').click();
-  await expect($('~Permissions-screen')).toBeDisplayed();
-}
+import { driver, expect } from '@wdio/globals';
+import { byText, startCleanApp } from '../screens/base.screen.ts';
+import { formsScreen } from '../screens/forms.screen.ts';
+import { permissionsScreen } from '../screens/permissions.screen.ts';
 
 describe('Alerts, permissions and the background', () => {
   beforeEach(async () => {
-    await driver.execute('mobile: clearApp', { appId: APP });
-    await driver.activateApp(APP);
+    await startCleanApp();
   });
 
   it('reads and closes an alert', async () => {
-    await $('~Forms').click();
-    await $('~button-Active').scrollIntoView({ scrollableElement: $('~Forms-screen') });
-    await $('~button-Active').click();
+    await formsScreen.open();
+    await formsScreen.pressActiveButton();
 
-    await expect(text('This button is active')).toBeDisplayed();
+    await expect(byText('This button is active')).toBeDisplayed();
     expect(await driver.getAlertText()).toContain('This button is active');
     await driver.acceptDialog('OK');
 
-    await expect(text('This button is active')).not.toBeDisplayed();
+    await expect(byText('This button is active')).not.toBeDisplayed();
   });
 
   it('allows the camera', async () => {
-    await openPermissions();
-    await $('~permission-switch-camera').click();
-
-    await $(`id=${PERMISSION}permission_allow_foreground_only_button`).click();
-
-    await expect($('~permission-switch-camera')).toHaveAttribute('checked', 'true');
+    await permissionsScreen.open();
+    await permissionsScreen.askForCamera('allow');
+    await permissionsScreen.expectCamera('on');
   });
 
   it('keeps the switch off when we say no', async () => {
-    await openPermissions();
-    await $('~permission-switch-camera').click();
-
-    await $(`id=${PERMISSION}permission_deny_button`).click();
-
-    await expect($('~permission-switch-camera')).toHaveAttribute('checked', 'false');
+    await permissionsScreen.open();
+    await permissionsScreen.askForCamera('deny');
+    await permissionsScreen.expectCamera('off');
   });
 
   it('keeps the typed text after three seconds in the background', async () => {
-    await $('~Forms').click();
-    await $('~text-input').setValue('I am still here');
+    await formsScreen.open();
+    await formsScreen.typeText('I am still here');
 
     await driver.background(3);
 
-    await expect($('~input-text-result')).toHaveText('I am still here');
+    await formsScreen.expectTypedText('I am still here');
   });
 });

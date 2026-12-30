@@ -1,61 +1,36 @@
-import { $, driver, expect } from '@wdio/globals';
-
-const APP = 'com.wdiodemoapp';
-
-async function openDataScreen() {
-  await $('~Menu').click();
-  await $('~side-menu-item-data-management').click();
-  await expect($('~DataManagement-screen')).toBeDisplayed();
-}
-
-async function save(section: 'memory' | 'async', value: string) {
-  await $(`~data-${section}-input`).scrollIntoView({ scrollableElement: $('~DataManagement-screen') });
-  await $(`~data-${section}-input`).setValue(value);
-  await driver.hideKeyboard();
-  await $(`~button-data-${section}-save`).scrollIntoView({ scrollableElement: $('~DataManagement-screen') });
-  await $(`~button-data-${section}-save`).click();
-  await expect($(`~data-${section}-readout`)).toHaveText(value);
-}
-
-async function restartApp() {
-  await driver.terminateApp(APP);
-  await driver.activateApp(APP);
-}
+import { restartApp, startCleanApp } from '../screens/base.screen.ts';
+import { dataScreen } from '../screens/data.screen.ts';
 
 describe('State of the app', () => {
   beforeEach(async () => {
-    await driver.execute('mobile: clearApp', { appId: APP });
-    await driver.activateApp(APP);
-    await openDataScreen();
+    await startCleanApp();
+    await dataScreen.open();
   });
 
   it('loses the value in memory after a restart', async () => {
-    await save('memory', 'coffee');
+    await dataScreen.save('memory', 'coffee');
 
     await restartApp();
-    await openDataScreen();
+    await dataScreen.open();
 
-    await expect($('~data-memory-readout')).toHaveText('— empty —');
+    await dataScreen.expectValue('memory', '— empty —');
   });
 
   it('keeps the saved value after a restart', async () => {
-    await save('async', 'tea');
+    await dataScreen.save('async', 'tea');
 
     await restartApp();
-    await openDataScreen();
-    await $('~data-async-readout').scrollIntoView({ scrollableElement: $('~DataManagement-screen') });
+    await dataScreen.open();
 
-    await expect($('~data-async-readout')).toHaveText('tea');
+    await dataScreen.expectValue('async', 'tea');
   });
 
   it('starts without old data after clearApp', async () => {
-    await save('async', 'juice');
+    await dataScreen.save('async', 'juice');
 
-    await driver.execute('mobile: clearApp', { appId: APP });
-    await driver.activateApp(APP);
-    await openDataScreen();
-    await $('~data-async-readout').scrollIntoView({ scrollableElement: $('~DataManagement-screen') });
+    await startCleanApp();
+    await dataScreen.open();
 
-    await expect($('~data-async-readout')).toHaveText('— nothing saved yet —');
+    await dataScreen.expectValue('async', '— nothing saved yet —');
   });
 });

@@ -1,43 +1,35 @@
-import { $, driver, expect } from '@wdio/globals';
-
-const text = (value: string) => $(`android=new UiSelector().text("${value}")`);
+import { expect } from '@wdio/globals';
+import { byText, restartApp } from '../screens/base.screen.ts';
+import { dragScreen } from '../screens/drag.screen.ts';
+import { swipeScreen } from '../screens/swipe.screen.ts';
 
 describe('Gestures', () => {
   beforeEach(async () => {
-    await driver.relaunchActiveApp();
+    await restartApp();
   });
 
   it('swipes the carousel to the next card', async () => {
-    await $('~Swipe').click();
-    await expect(text('FULLY OPEN SOURCE')).toBeDisplayed();
+    await swipeScreen.open();
+    await swipeScreen.expectCard('FULLY OPEN SOURCE');
 
-    const carousel = await $('android=new UiSelector().resourceId("Carousel")');
-    await driver.execute('mobile: swipeGesture', {
-      elementId: carousel.elementId,
-      direction: 'left',
-      percent: 0.75,
-    });
+    await swipeScreen.nextCard();
 
-    await expect(text('GREAT COMMUNITY')).toBeDisplayed();
+    await swipeScreen.expectCard('GREAT COMMUNITY');
   });
 
   it('scrolls down to a hidden element', async () => {
-    await $('~Swipe').click();
+    await swipeScreen.open();
 
-    // Swipe inside this list. A swipe from the edge of the phone would leave the app.
-    const hidden = text('You found me!!!');
-    await hidden.scrollIntoView({ scrollableElement: $('~Swipe-screen') });
+    await swipeScreen.scrollToLogo();
 
-    await expect(hidden).toBeDisplayed();
+    await expect(byText('You found me!!!')).toBeDisplayed();
   });
 
   it('solves the puzzle with drag and drop', async () => {
-    await $('~Drag').click();
+    await dragScreen.open();
 
-    for (const place of ['l1', 'l2', 'l3', 'c1', 'c2', 'c3', 'r1', 'r2', 'r3']) {
-      await $(`~drag-${place}`).dragAndDrop($(`~drop-${place}`));
-    }
+    await dragScreen.solvePuzzle();
 
-    await expect(text('You made it, click retry if you want to try it again.')).toBeDisplayed();
+    await expect(byText('You made it, click retry if you want to try it again.')).toBeDisplayed();
   });
 });
