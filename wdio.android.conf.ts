@@ -2,7 +2,7 @@ import { join } from 'node:path';
 
 export const config: WebdriverIO.Config = {
   runner: 'local',
-  specs: ['./test/specs/**/*.e2e.ts'],
+  specs: ['./test/specs/*.e2e.ts'],
   maxInstances: 1,
 
   capabilities: [
@@ -24,7 +24,8 @@ export const config: WebdriverIO.Config = {
     },
   ],
 
-  services: ['appium'],
+  // Chrome in the web view needs a matching ChromeDriver. Appium may download it.
+  services: [['appium', { args: { allowInsecure: 'uiautomator2:chromedriver_autodownload' } }]],
   waitforTimeout: 10_000,
   framework: 'mocha',
   mochaOpts: { ui: 'bdd', timeout: 120_000 },

@@ -10,7 +10,8 @@
     "doctor": "appium driver doctor uiautomator2",
     "inspector": "appium --use-plugins=inspector --allow-insecure=*:cors --address=127.0.0.1",
     "test": "wdio run wdio.android.conf.ts",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test:chrome": "wdio run wdio.chrome.conf.ts"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
