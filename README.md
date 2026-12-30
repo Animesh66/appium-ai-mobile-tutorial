@@ -2,7 +2,7 @@
 
 Code for the YouTube series **Mobile Automation with Appium and AI** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from the setup of your computer to one test project for Android and iOS, and an AI agent that helps you to write and repair tests.
 
-This is the branch of **lecture 12: Page objects for mobile tests: clean screen classes in TypeScript**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 13: Appium iOS setup on a Mac: Xcode, simulator and the XCUITest driver**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native-demo-app).
 
@@ -18,7 +18,7 @@ We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native
 ```bash
 git clone https://github.com/Animesh66/appium-ai-mobile-tutorial.git
 cd appium-ai-mobile-tutorial
-git switch lecture-12-screen-objects
+git switch lecture-13-ios-setup
 npm install
 npm run app
 npm run check:setup
@@ -35,8 +35,25 @@ To code along with a lecture, start from the branch of the lecture before it. Fo
 | `npm test` | Runs the Android tests |
 | `npm run check` | Checks the TypeScript code |
 | `npm run test:chrome` | Runs the web tests in Chrome on Android |
+| `npm run app:ios` | Downloads the iOS app, for Macs with Apple silicon |
+| `npm run test:ios` | Runs the iOS tests |
+
+If `npm install` stops at `appium-ios-tuntap`, run `npm install --ignore-scripts`. This is enough for Android.
 
 Start your emulator before the tests. With two phones, choose one: `UDID=emulator-5554 npm test`.
+
+## The iOS app on an Intel Mac
+
+The ready iOS app runs only on Macs with Apple silicon. On an Intel Mac, build it once from the source code. You need Xcode and [CocoaPods](https://cocoapods.org).
+
+```bash
+git clone --branch v2.2.0 --depth 1 https://github.com/webdriverio/native-demo-app.git
+cd native-demo-app
+npm install
+npm run ios:release
+```
+
+The result is a zip file in `apps/release`. Unzip it, and copy `wdiodemoapp.app` into the folder `apps` of this project.
 
 ## All lectures
 

@@ -11,7 +11,10 @@
     "inspector": "appium --use-plugins=inspector --allow-insecure=*:cors --address=127.0.0.1",
     "test": "wdio run wdio.android.conf.ts",
     "check": "tsc --noEmit",
-    "test:chrome": "wdio run wdio.chrome.conf.ts"
+    "test:chrome": "wdio run wdio.chrome.conf.ts",
+    "app:ios": "node scripts/get-app.mjs ios",
+    "doctor:ios": "appium driver doctor xcuitest",
+    "test:ios": "wdio run wdio.ios.conf.ts"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
@@ -25,6 +28,7 @@
     "appium": "^4.1.0",
     "appium-inspector-plugin": "^2026.12.1",
     "appium-uiautomator2-driver": "^10.12.4",
+    "appium-xcuitest-driver": "^13.15.0",
     "tsx": "^4.23.0",
     "typescript": "^7.1.2",
     "webdriverio": "^10.2.0"
