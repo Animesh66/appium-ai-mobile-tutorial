@@ -7,9 +7,20 @@ export const config: WebdriverIO.Config = {
 
   capabilities: [
     {
+      // Which phone?
       platformName: 'Android',
       'appium:automationName': 'UiAutomator2',
+      ...(process.env.UDID && { 'appium:udid': process.env.UDID }),
+      ...(process.env.AVD && { 'appium:avd': process.env.AVD }),
+
+      // Which app?
       'appium:app': join(process.cwd(), 'apps/android.wdio.native.app.v2.2.0.apk'),
+
+      // Which state? false: the data of the app is deleted before each session.
+      'appium:noReset': false,
+
+      // End a session that nobody uses for four minutes.
+      'appium:newCommandTimeout': 240,
     },
   ],
 
