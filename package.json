@@ -1,0 +1,10 @@
+{
+  "name": "appium-ai-mobile-tutorial",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "app": "node scripts/get-app.mjs",
+    "check:setup": "node scripts/check-setup.mjs"
+  }
+}
