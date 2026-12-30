@@ -2,7 +2,7 @@
 
 Code for the YouTube series **Mobile Automation with Appium and AI** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from the setup of your computer to one test project for Android and iOS, and an AI agent that helps you to write and repair tests.
 
-This is the branch of **lecture 8: Tap, type and wait in Appium: test a login form without sleep**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 9: Appium gestures: swipe, scroll, and drag and drop**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native-demo-app).
 
@@ -18,7 +18,7 @@ We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native
 ```bash
 git clone https://github.com/Animesh66/appium-ai-mobile-tutorial.git
 cd appium-ai-mobile-tutorial
-git switch lecture-08-forms-waits
+git switch lecture-09-gestures
 npm install
 npm run app
 npm run check:setup
