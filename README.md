@@ -2,7 +2,7 @@
 
 Code for the YouTube series **Mobile Automation with Appium and AI** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from the setup of your computer to one test project for Android and iOS, and an AI agent that helps you to write and repair tests.
 
-The `main` branch has the finished project from the last lecture. Every lecture also has its own branch, with the project exactly as it is at the end of that lecture.
+This is the branch of **lecture 1**. It has the finished project, so that you can see what we will build.
 
 We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native-demo-app).
 
