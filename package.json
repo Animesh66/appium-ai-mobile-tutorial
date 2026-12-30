@@ -14,7 +14,8 @@
     "test:chrome": "wdio run wdio.chrome.conf.ts",
     "app:ios": "node scripts/get-app.mjs ios",
     "doctor:ios": "appium driver doctor xcuitest",
-    "test:ios": "wdio run wdio.ios.conf.ts"
+    "test:ios": "wdio run wdio.ios.conf.ts",
+    "test:device": "wdio run wdio.device.conf.ts"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
