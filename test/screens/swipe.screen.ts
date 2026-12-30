@@ -5,7 +5,7 @@ class SwipeScreen extends BaseScreen {
   protected readonly root = 'Swipe-screen';
 
   private get carousel() {
-    return $('android=new UiSelector().resourceId("Carousel")');
+    return driver.isIOS ? $('~Carousel') : $('android=new UiSelector().resourceId("Carousel")');
   }
 
   async open() {
@@ -14,7 +14,11 @@ class SwipeScreen extends BaseScreen {
 
   async nextCard() {
     const { elementId } = await this.carousel;
-    await driver.execute('mobile: swipeGesture', { elementId, direction: 'left', percent: 0.75 });
+    if (driver.isIOS) {
+      await driver.execute('mobile: swipe', { elementId, direction: 'left' });
+    } else {
+      await driver.execute('mobile: swipeGesture', { elementId, direction: 'left', percent: 0.75 });
+    }
   }
 
   async expectCard(title: string) {

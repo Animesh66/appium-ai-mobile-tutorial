@@ -4,7 +4,6 @@ import { shared } from './wdio.shared.conf.ts';
 export const config: WebdriverIO.Config = {
   ...shared,
   specs: ['./test/specs/*.e2e.ts'],
-  exclude: ['./test/specs/ios-first.e2e.ts'],
 
   capabilities: [
     {
