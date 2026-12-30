@@ -2,7 +2,7 @@
 
 Code for the YouTube series **Mobile Automation with Appium and AI** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from the setup of your computer to one test project for Android and iOS, and an AI agent that helps you to write and repair tests.
 
-This is the branch of **lecture 3: Install Appium 4 with the UiAutomator2 driver and check it with doctor**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 4: Appium Inspector: find every element of a mobile app**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native-demo-app).
 
@@ -18,7 +18,7 @@ We test the free [demo app of WebdriverIO](https://github.com/webdriverio/native
 ```bash
 git clone https://github.com/Animesh66/appium-ai-mobile-tutorial.git
 cd appium-ai-mobile-tutorial
-git switch lecture-03-install-appium
+git switch lecture-04-appium-inspector
 npm install
 npm run app
 npm run check:setup
@@ -31,6 +31,7 @@ To code along with a lecture, start from the branch of the lecture before it. Fo
 | Command | What it does |
 | --- | --- |
 | `npm run doctor` | Checks the setup for Android |
+| `npm run inspector` | Starts Appium with the Inspector on http://localhost:4723/inspector |
 
 Start your emulator before the tests. With two phones, choose one: `UDID=emulator-5554 npm test`.
 

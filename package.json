@@ -7,10 +7,12 @@
     "app": "node scripts/get-app.mjs",
     "check:setup": "node scripts/check-setup.mjs",
     "appium": "appium",
-    "doctor": "appium driver doctor uiautomator2"
+    "doctor": "appium driver doctor uiautomator2",
+    "inspector": "appium --use-plugins=inspector --allow-insecure=*:cors --address=127.0.0.1"
   },
   "devDependencies": {
     "appium": "^4.1.0",
+    "appium-inspector-plugin": "^2026.12.1",
     "appium-uiautomator2-driver": "^10.12.4"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:appPackage": "com.wdiodemoapp",
+  "appium:appActivity": ".MainActivity",
+  "appium:noReset": true,
+  "appium:newCommandTimeout": 600
+}
